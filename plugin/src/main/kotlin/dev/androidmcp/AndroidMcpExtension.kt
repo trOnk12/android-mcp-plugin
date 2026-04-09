@@ -20,6 +20,18 @@ abstract class AndroidMcpExtension @Inject constructor(project: Project) {
     val outputDir: Property<String> = project.objects.property(String::class.java)
         .convention("build/ai-test-results")
 
+    val androidMcpApiKey: Property<String> = project.objects.property(String::class.java)
+        .convention(project.providers.environmentVariable("ANDROID_MCP_API_KEY").orElse(""))
+
+    val reportingEnabled: Property<Boolean> = project.objects.property(Boolean::class.java)
+        .convention(true)
+
+    val reportsBaseUrl: Property<String> = project.objects.property(String::class.java)
+        .convention("https://reports.android-mcp.dev")
+
+    val projectName: Property<String> = project.objects.property(String::class.java)
+        .convention(project.name)
+
     val deviceSerial: Property<String> = project.objects.property(String::class.java)
         .convention("")
 }

@@ -30,6 +30,18 @@ abstract class AiTestTask : DefaultTask() {
     @get:Optional
     abstract val deviceSerial: Property<String>
 
+    @get:Input
+    @get:Optional
+    abstract val androidMcpApiKey: Property<String>
+
+    @get:Input
+    abstract val reportingEnabled: Property<Boolean>
+
+    @get:Input
+    abstract val reportsBaseUrl: Property<String>
+
+    @get:Input
+    abstract val projectName: Property<String>
     @set:Option(option = "scenario", description = "Natural language test scenario to execute")
     @get:Input
     @get:Optional
@@ -106,6 +118,29 @@ abstract class AiTestTask : DefaultTask() {
         val xmlReport = reporter.generateJunitXml(results)
         logger.lifecycle("\n📊 HTML report: ${htmlReport.absolutePath}")
         logger.lifecycle("📋 JUnit XML: ${xmlReport.absolutePath}")
+
+        // Upload to hosted reports (if API key provided)
+        val mcpKey = androidMcpApiKey.getOrElse("")
+        if (mcpKey.isNotBlank() && reportingEnabled.get()) {
+            logger.lifecycle("\n☁️  Uploading to android-mcp reports...")
+            val uploader = ReportsUploader(apiKey = mcpKey, baseUrl = reportsBaseUrl.get())
+            val htmlContent = htmlReport.readText()
+            for (result in results) {
+                when (val upload = uploader.upload(result, htmlContent, projectName.get())) {
+                    is UploadResult.Success -> {
+                        logger.lifecycle("   📎 ${result.scenario.take(50)}")
+                        logger.lifecycle("      ${upload.reportUrl}")
+                        if (upload.runsLimit != null) {
+                            logger.lifecycle("      (${upload.runsThisMonth}/${upload.runsLimit} free runs used this month)")
+                        }
+                    }
+                    is UploadResult.LimitReached ->
+                        logger.lifecycle("   ⚠️  Free tier limit reached → ${upload.upgradeUrl}")
+                    is UploadResult.Error ->
+                        logger.lifecycle("   ⚠️  Upload failed (non-blocking): ${upload.message}")
+                }
+            }
+        }
 
         // Summary
         val passed = results.count { it.verdict.passed }

@@ -16,6 +16,10 @@ class AndroidMcpPlugin : Plugin<Project> {
             task.adbPath.set(extension.adbPath)
             task.outputDir.set(extension.outputDir)
             task.deviceSerial.set(extension.deviceSerial)
+            task.androidMcpApiKey.set(extension.androidMcpApiKey)
+            task.reportingEnabled.set(extension.reportingEnabled)
+            task.reportsBaseUrl.set(extension.reportsBaseUrl)
+            task.projectName.set(extension.projectName)
         }
     }
 }
