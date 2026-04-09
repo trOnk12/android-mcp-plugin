@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.MCPDemo" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="Theme.MCPDemo" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">#4CAF50</item>
         <item name="colorPrimaryDark">#388E3C</item>
         <item name="colorAccent">#4CAF50</item>

@@ -20,6 +20,12 @@ export ANTHROPIC_API_KEY=sk-ant-...   # get one at console.anthropic.com
 
 Watch Claude navigate the sample app, tap "Log In", enter credentials, and verify the result — fully autonomously.
 
+### What it looks like
+
+| Wrong password → error | Correct login → home | Logout → back |
+|:---:|:---:|:---:|
+| ![error](docs/screenshots/demo-error.png) | ![home](docs/screenshots/demo-home.png) | ![logout](docs/screenshots/demo-logout.png) |
+
 ---
 
 ## 😤 The problem
