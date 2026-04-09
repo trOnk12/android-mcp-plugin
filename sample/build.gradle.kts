@@ -1,5 +1,9 @@
-// Sample project showing android-mcp Gradle plugin usage
-// This demonstrates the plugin API without requiring a real Android project
+// Sample project — demonstrates android-mcp Gradle plugin
+// Uses the local plugin via composite build (see settings.gradle.kts)
+//
+// Usage:
+//   ./gradlew :sample:app:aiTest --scenario "User can see home screen"
+//   ./gradlew :sample:app:aiTest --scenarios-file ai-tests/smoke.txt
 
 plugins {
     id("dev.androidmcp")
@@ -10,4 +14,5 @@ androidMcp {
     model = "claude-opus-4-5"
     maxIterations = 30
     outputDir = "build/ai-test-results"
+    // deviceSerial = "emulator-5554"  // optional: target specific device
 }

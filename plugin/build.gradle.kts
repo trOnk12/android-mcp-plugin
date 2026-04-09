@@ -19,6 +19,7 @@ kotlin {
 
 dependencies {
     compileOnly("com.android.tools.build:gradle:8.3.0")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.17.2")
     testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
 }
