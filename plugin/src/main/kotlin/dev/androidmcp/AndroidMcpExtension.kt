@@ -34,4 +34,7 @@ abstract class AndroidMcpExtension @Inject constructor(project: Project) {
 
     val deviceSerial: Property<String> = project.objects.property(String::class.java)
         .convention("")
+
+    val appPackage: Property<String> = project.objects.property(String::class.java)
+        .convention("")
 }

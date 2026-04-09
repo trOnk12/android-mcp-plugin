@@ -4,6 +4,21 @@
 
 [![JitPack](https://jitpack.io/v/trOnk12/android-mcp-plugin.svg)](https://jitpack.io/#trOnk12/android-mcp-plugin)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![CI](https://github.com/trOnk12/android-mcp-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/trOnk12/android-mcp-plugin/actions)
+
+---
+
+## ⚡ 30-second demo
+
+```bash
+# Clone, set your key, run — that's it
+git clone https://github.com/trOnk12/android-mcp-plugin
+cd android-mcp-plugin
+export ANTHROPIC_API_KEY=sk-ant-...   # get one at console.anthropic.com
+./demo.sh                              # Windows: demo.bat
+```
+
+Watch Claude navigate the sample app, tap "Log In", enter credentials, and verify the result — fully autonomously.
 
 ---
 
@@ -49,10 +64,11 @@ plugins {
 
 androidMcp {
     anthropicApiKey = System.getenv("ANTHROPIC_API_KEY") ?: ""
+    appPackage = "com.yourcompany.yourapp"   // auto-launches before tests
     // optional:
-    // model = "claude-opus-4-5"   // default
-    // maxIterations = 30           // default
-    // outputDir = "build/ai-test-results"  // default
+    // model = "claude-opus-4-5"
+    // maxIterations = 30
+    // outputDir = "build/ai-test-results"
 }
 ```
 

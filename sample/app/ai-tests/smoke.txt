@@ -1,5 +1,8 @@
-# Smoke test scenarios — one per line
-# Run with: ./gradlew :sample:app:aiTest --scenarios-file ai-tests/smoke.txt
-App launches and home screen is visible
-User can navigate to settings
-User can tap the back button and return to home
+# android-mcp demo scenarios
+# Run: ./gradlew :app:aiTest --scenarios-file app/ai-tests/smoke.txt
+#
+# Credentials: test@demo.com / password123
+
+Login with valid credentials and verify home screen is visible
+Enter wrong password and verify error message appears
+Login successfully then tap Log Out and verify login screen returns

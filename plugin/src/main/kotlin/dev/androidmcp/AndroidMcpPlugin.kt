@@ -20,6 +20,14 @@ class AndroidMcpPlugin : Plugin<Project> {
             task.reportingEnabled.set(extension.reportingEnabled)
             task.reportsBaseUrl.set(extension.reportsBaseUrl)
             task.projectName.set(extension.projectName)
+
+            // Extension appPackage sets the default; --package CLI option can override
+            project.afterEvaluate {
+                val extPkg = extension.appPackage.getOrElse("")
+                if (extPkg.isNotBlank() && task.appPackage.isBlank()) {
+                    task.appPackage = extPkg
+                }
+            }
         }
     }
 }
