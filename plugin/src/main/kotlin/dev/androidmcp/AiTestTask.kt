@@ -84,6 +84,7 @@ abstract class AiTestTask : DefaultTask() {
             anthropic = anthropic,
             outputDir = outDir,
             maxIterations = maxIterations.get(),
+            appPackage = appPackage,
             logger = { logger.lifecycle(it) }
         )
         val reporter = ReportGenerator(outDir)

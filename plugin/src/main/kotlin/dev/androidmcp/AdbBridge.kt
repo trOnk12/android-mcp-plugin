@@ -62,6 +62,14 @@ class AdbBridge(
     fun home(): AdbResult = pressKey(3)
     fun enter(): AdbResult = pressKey(66)
 
+    fun forceStop(packageName: String): AdbResult = shell("am force-stop $packageName")
+
+    fun clearTextField(): AdbResult {
+        // Select all text then delete
+        shell("input keyevent KEYCODE_CTRL_A")
+        return shell("input keyevent KEYCODE_DEL")
+    }
+
     fun launchApp(packageName: String): AdbResult =
         shell("monkey -p $packageName -c android.intent.category.LAUNCHER 1")
 

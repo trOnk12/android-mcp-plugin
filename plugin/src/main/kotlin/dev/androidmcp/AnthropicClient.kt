@@ -32,7 +32,18 @@ class AnthropicClient(private val apiKey: String, private val model: String) {
             .timeout(Duration.ofSeconds(120))
             .build()
 
-        val response = httpClient.send(request, HttpResponse.BodyHandlers.ofString())
+        // Retry up to 3 times on rate limit (429) with exponential backoff
+        var lastResponse: HttpResponse<String>? = null
+        for (attempt in 1..4) {
+            lastResponse = httpClient.send(request, HttpResponse.BodyHandlers.ofString())
+            if (lastResponse.statusCode() == 429 && attempt < 4) {
+                val waitMs = attempt * 15_000L
+                Thread.sleep(waitMs)
+                continue
+            }
+            break
+        }
+        val response = lastResponse!!
         if (response.statusCode() != 200) {
             throw RuntimeException("Anthropic API error ${response.statusCode()}: ${response.body()}")
         }
@@ -76,6 +87,7 @@ class AnthropicClient(private val apiKey: String, private val model: String) {
         tool("press_enter", "Press the Enter/confirm key", emptySchema()),
         tool("scroll_down", "Scroll down on the current screen", emptySchema()),
         tool("scroll_up", "Scroll up on the current screen", emptySchema()),
+        tool("restart_app", "Force-stop and relaunch the app to get a clean state — use when form is in unexpected state", emptySchema()),
         tool("launch_app", "Launch an app by package name",
             schema("package_name" to str("Android package name e.g. com.example.app"), required = listOf("package_name"))),
         tool("get_ui_hierarchy", "Get the full UI element tree of the current screen as JSON", emptySchema()),

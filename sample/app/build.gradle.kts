@@ -38,6 +38,7 @@ dependencies {
 
 androidMcp {
     anthropicApiKey = System.getenv("ANTHROPIC_API_KEY") ?: ""
+    adbPath = "${System.getenv("LOCALAPPDATA") ?: "C:/Users/Mateusz/AppData/Local"}/Android/Sdk/platform-tools/adb"
     outputDir = "build/ai-test-results"
     appPackage = "dev.androidmcp.sample"
     projectName = "android-mcp-sample"

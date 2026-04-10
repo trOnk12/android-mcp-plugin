@@ -9,7 +9,7 @@ abstract class AndroidMcpExtension @Inject constructor(project: Project) {
         .convention(project.providers.environmentVariable("ANTHROPIC_API_KEY").orElse(""))
 
     val model: Property<String> = project.objects.property(String::class.java)
-        .convention("claude-opus-4-5")
+        .convention("claude-haiku-4-5")
 
     val maxIterations: Property<Int> = project.objects.property(Int::class.java)
         .convention(30)
